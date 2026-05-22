@@ -604,5 +604,31 @@ TEST(MyTestSuite, RunApiFuzzerRegression3) {
       )pb"));
 }
 
+TEST(MyTestSuite, RunApiFuzzerRegression4) {
+  RunApiFuzzer(ParseTestProto(
+      R"pb(actions { create_channel { target: "server" } }
+           actions {
+             create_call {
+               method { value: "test" }
+               host { value: "test" }
+               timeout: 1140380111
+             }
+           }
+           actions {
+             queue_batch {
+               operations { receive_status_on_client {} }
+               operations {
+                 send_initial_metadata {}
+                 flags: 32
+               }
+               operations { send_close_from_client {} }
+             }
+           }
+           actions { queue_batch { operations { send_close_from_client {} } } }
+           actions { destroy_call {} }
+           config_vars { experiments: "promise_based_http2_client_transport" }
+      )pb"));
+}
+
 }  // namespace testing
 }  // namespace grpc_core

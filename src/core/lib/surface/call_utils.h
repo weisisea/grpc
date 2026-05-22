@@ -584,6 +584,64 @@ class MessageReceiver {
       GRPC_COMPRESS_NONE;
 };
 
+class CallOpInvariantsValidator {
+ public:
+  CallOpInvariantsValidator() : ops_state_(0) {}
+
+  // The validations done by this function are:
+  // 1. Intra-Batch Duplicate Validation (Stateless Pass):
+  //    Ensures that a single StartBatch call does not contain duplicate
+  //    operations of the same type.
+  // 2. Historical Duplicate Validation (Exactly-Once Constraints):
+  //    Ensures that the grpc_ops that are supposed to be called exactly once
+  //    are not called more than once.
+  // 3. Active Concurrency Validation (Non-Concurrent Constraints):
+  //    Ensures that the grpc_ops that can be called multiple times are not
+  //    called multiple times concurrently.
+  grpc_call_error ValidateAndCommit(const grpc_op* ops, size_t nops);
+  void ResetConcurrentOp(grpc_op_type op);
+
+ private:
+  static constexpr uint8_t OpBit(const grpc_op_type op) { return 1 << op; }
+
+  static constexpr uint8_t kOnceOpsMask =
+      (1 << GRPC_OP_SEND_INITIAL_METADATA) |
+      (1 << GRPC_OP_SEND_CLOSE_FROM_CLIENT) |
+      (1 << GRPC_OP_SEND_STATUS_FROM_SERVER) |
+      (1 << GRPC_OP_RECV_INITIAL_METADATA) |
+      (1 << GRPC_OP_RECV_STATUS_ON_CLIENT) |
+      (1 << GRPC_OP_RECV_CLOSE_ON_SERVER);
+
+  static constexpr uint8_t kConcurrentOpsMask =
+      (1 << GRPC_OP_SEND_MESSAGE) | (1 << GRPC_OP_RECV_MESSAGE);
+
+  std::atomic<uint8_t> ops_state_;
+};
+
+class ConcurrentOpGuard {
+ public:
+  ConcurrentOpGuard(CallOpInvariantsValidator* validator, grpc_op_type op)
+      : validator_(validator), op_(op) {}
+
+  ~ConcurrentOpGuard() {
+    if (validator_ != nullptr) {
+      validator_->ResetConcurrentOp(op_);
+    }
+  }
+
+  // ConcurrentOpGuard is only move constructible but not copyable.
+  ConcurrentOpGuard(ConcurrentOpGuard&& other) noexcept
+      : validator_(std::exchange(other.validator_, nullptr)), op_(other.op_) {}
+
+  ConcurrentOpGuard(const ConcurrentOpGuard&) = delete;
+  ConcurrentOpGuard& operator=(const ConcurrentOpGuard&) = delete;
+  ConcurrentOpGuard& operator=(ConcurrentOpGuard&& other) = delete;
+
+ private:
+  CallOpInvariantsValidator* validator_ = nullptr;
+  const grpc_op_type op_;
+};
+
 std::string MakeErrorString(const ServerMetadata* trailing_metadata);
 
 }  // namespace grpc_core
