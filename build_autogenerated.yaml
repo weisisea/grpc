@@ -992,6 +992,7 @@ libs:
   - src/core/lib/event_engine/resolved_address_internal.h
   - src/core/lib/event_engine/shim.h
   - src/core/lib/event_engine/tcp_socket_utils.h
+  - src/core/lib/event_engine/tcp_telemetry.h
   - src/core/lib/event_engine/thread_pool/thread_count.h
   - src/core/lib/event_engine/thread_pool/thread_pool.h
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.h
@@ -1115,6 +1116,7 @@ libs:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/security/authorization/audit_logging.h
@@ -1961,6 +1963,7 @@ libs:
   - src/core/lib/event_engine/slice.cc
   - src/core/lib/event_engine/slice_buffer.cc
   - src/core/lib/event_engine/tcp_socket_utils.cc
+  - src/core/lib/event_engine/tcp_telemetry.cc
   - src/core/lib/event_engine/thread_pool/thread_count.cc
   - src/core/lib/event_engine/thread_pool/thread_pool_factory.cc
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.cc
@@ -2740,6 +2743,7 @@ libs:
   - src/core/lib/event_engine/resolved_address_internal.h
   - src/core/lib/event_engine/shim.h
   - src/core/lib/event_engine/tcp_socket_utils.h
+  - src/core/lib/event_engine/tcp_telemetry.h
   - src/core/lib/event_engine/thread_pool/thread_count.h
   - src/core/lib/event_engine/thread_pool/thread_pool.h
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.h
@@ -2863,6 +2867,7 @@ libs:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/security/authorization/authorization_engine.h
@@ -3254,6 +3259,7 @@ libs:
   - src/core/lib/event_engine/slice.cc
   - src/core/lib/event_engine/slice_buffer.cc
   - src/core/lib/event_engine/tcp_socket_utils.cc
+  - src/core/lib/event_engine/tcp_telemetry.cc
   - src/core/lib/event_engine/thread_pool/thread_count.cc
   - src/core/lib/event_engine/thread_pool/thread_pool_factory.cc
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.cc
@@ -4874,6 +4880,7 @@ libs:
   - src/core/lib/event_engine/resolved_address_internal.h
   - src/core/lib/event_engine/shim.h
   - src/core/lib/event_engine/tcp_socket_utils.h
+  - src/core/lib/event_engine/tcp_telemetry.h
   - src/core/lib/event_engine/thread_pool/thread_count.h
   - src/core/lib/event_engine/thread_pool/thread_pool.h
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.h
@@ -4989,6 +4996,7 @@ libs:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/security/authorization/audit_logging.h
@@ -5235,6 +5243,7 @@ libs:
   - src/core/lib/event_engine/slice.cc
   - src/core/lib/event_engine/slice_buffer.cc
   - src/core/lib/event_engine/tcp_socket_utils.cc
+  - src/core/lib/event_engine/tcp_telemetry.cc
   - src/core/lib/event_engine/thread_pool/thread_count.cc
   - src/core/lib/event_engine/thread_pool/thread_pool_factory.cc
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.cc
@@ -7025,6 +7034,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -7551,6 +7561,7 @@ targets:
   - src/core/lib/event_engine/resolved_address_internal.h
   - src/core/lib/event_engine/shim.h
   - src/core/lib/event_engine/tcp_socket_utils.h
+  - src/core/lib/event_engine/tcp_telemetry.h
   - src/core/lib/event_engine/thread_pool/thread_count.h
   - src/core/lib/event_engine/thread_pool/thread_pool.h
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.h
@@ -7666,6 +7677,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -7876,6 +7888,7 @@ targets:
   - src/core/lib/event_engine/slice.cc
   - src/core/lib/event_engine/slice_buffer.cc
   - src/core/lib/event_engine/tcp_socket_utils.cc
+  - src/core/lib/event_engine/tcp_telemetry.cc
   - src/core/lib/event_engine/thread_pool/thread_count.cc
   - src/core/lib/event_engine/thread_pool/thread_pool_factory.cc
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.cc
@@ -8158,6 +8171,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -9169,6 +9183,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -13204,6 +13219,7 @@ targets:
   - src/core/lib/event_engine/resolved_address_internal.h
   - src/core/lib/event_engine/shim.h
   - src/core/lib/event_engine/tcp_socket_utils.h
+  - src/core/lib/event_engine/tcp_telemetry.h
   - src/core/lib/event_engine/thread_pool/thread_count.h
   - src/core/lib/event_engine/thread_pool/thread_pool.h
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.h
@@ -13319,6 +13335,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -13529,6 +13546,7 @@ targets:
   - src/core/lib/event_engine/slice.cc
   - src/core/lib/event_engine/slice_buffer.cc
   - src/core/lib/event_engine/tcp_socket_utils.cc
+  - src/core/lib/event_engine/tcp_telemetry.cc
   - src/core/lib/event_engine/thread_pool/thread_count.cc
   - src/core/lib/event_engine/thread_pool/thread_pool_factory.cc
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.cc
@@ -13838,6 +13856,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -14067,6 +14086,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -14300,6 +14320,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -14562,6 +14583,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -16082,6 +16104,7 @@ targets:
   - src/core/lib/event_engine/resolved_address_internal.h
   - src/core/lib/event_engine/shim.h
   - src/core/lib/event_engine/tcp_socket_utils.h
+  - src/core/lib/event_engine/tcp_telemetry.h
   - src/core/lib/event_engine/thread_pool/thread_count.h
   - src/core/lib/event_engine/thread_pool/thread_pool.h
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.h
@@ -16197,6 +16220,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -16410,6 +16434,7 @@ targets:
   - src/core/lib/event_engine/slice.cc
   - src/core/lib/event_engine/slice_buffer.cc
   - src/core/lib/event_engine/tcp_socket_utils.cc
+  - src/core/lib/event_engine/tcp_telemetry.cc
   - src/core/lib/event_engine/thread_pool/thread_count.cc
   - src/core/lib/event_engine/thread_pool/thread_pool_factory.cc
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.cc
@@ -16967,6 +16992,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -17753,6 +17779,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -18781,6 +18808,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -22552,6 +22580,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -25703,6 +25732,7 @@ targets:
   - src/core/lib/event_engine/resolved_address_internal.h
   - src/core/lib/event_engine/shim.h
   - src/core/lib/event_engine/tcp_socket_utils.h
+  - src/core/lib/event_engine/tcp_telemetry.h
   - src/core/lib/event_engine/thread_pool/thread_count.h
   - src/core/lib/event_engine/thread_pool/thread_pool.h
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.h
@@ -25818,6 +25848,7 @@ targets:
   - src/core/lib/resource_quota/resource_quota.h
   - src/core/lib/resource_quota/stream_quota.h
   - src/core/lib/resource_quota/telemetry.h
+  - src/core/lib/resource_quota/telemetry.cc
   - src/core/lib/resource_quota/thread_quota.h
   - src/core/lib/resource_tracker/resource_tracker.h
   - src/core/lib/slice/percent_encoding.h
@@ -26030,6 +26061,7 @@ targets:
   - src/core/lib/event_engine/slice.cc
   - src/core/lib/event_engine/slice_buffer.cc
   - src/core/lib/event_engine/tcp_socket_utils.cc
+  - src/core/lib/event_engine/tcp_telemetry.cc
   - src/core/lib/event_engine/thread_pool/thread_count.cc
   - src/core/lib/event_engine/thread_pool/thread_pool_factory.cc
   - src/core/lib/event_engine/thread_pool/work_stealing_thread_pool.cc
