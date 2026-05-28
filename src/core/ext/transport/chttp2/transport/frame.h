@@ -302,6 +302,8 @@ http2::Http2Status ValidateFrameHeader(
     const bool is_client, const bool is_first_settings_processed,
     Http2FrameCountTracker& tracker);
 
+uint8_t GetNumInducedFrames(const Http2FrameHeader& current_frame_header);
+
 ///////////////////////////////////////////////////////////////////////////////
 // RFC9113 Related Strings and Consts
 
